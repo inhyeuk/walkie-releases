@@ -61,12 +61,18 @@
       <p class="warn hidden" id="bound">이 초대는 <b>받는 사람으로 지정된 이메일 계정</b>으로 로그인해야 들어올 수 있어요. 초대를 받은 이메일의 Google 계정으로 로그인해 주세요.</p>
     </div>
 
+    <div class="card hidden" id="webCard">
+      <h2>설치 없이 브라우저로 참여</h2>
+      <p class="muted">앱을 설치하지 않고 이 브라우저 탭에서 <b>통화·보드 보기·간단한 그리기·대화</b>를 할 수 있어요. 방장이 앱에서 허용해야 들어가고, 탭을 닫으면 나가요. PC·안드로이드의 Chrome·Edge 에서 돼요.</p>
+      <a class="btn ghost" id="web" href="#" rel="noopener">🌐 브라우저로 참여</a>
+    </div>
+
     <div class="card">
       <h2>알아 두세요</h2>
       <ul class="muted">
         <li>초대 링크는 <b>한 번만</b> 쓸 수 있고 며칠 뒤 만료돼요.</li>
         <li>대화와 보드는 서버에 저장하지 않고 멤버 기기끼리 암호화해서 주고받아요.</li>
-        <li>2027년 3월 31일까지 모든 기능이 무료예요.</li>
+        <li>2026년 12월 31일까지 모든 기능이 무료예요.</li>
       </ul>
     </div>
   </div>
@@ -94,6 +100,13 @@
       document.title = n + ' — Walkie 초대';
     }
     document.getElementById('open').setAttribute('href', link);
+    // 웹 참여판(설치 없이): 같은 초대 값을 # 뒤에 그대로 넘긴다(서버로 전송되지 않음).
+    // 브라우저 참여를 받을 수 있는 방장 앱이 만든 초대(w=1)에만 보인다 — 옛 판 방장은 브라우저 기기를 직접 허용·정리하지 않는다.
+    if (q.get('w') === '1') {
+      p.set('w', '1');
+      document.getElementById('web').setAttribute('href', 'https://walkie-join.pages.dev/#' + p.toString());
+      document.getElementById('webCard').classList.remove('hidden');
+    }
     document.getElementById('copy').addEventListener('click', function () {
       var done = function () { document.getElementById('copied').textContent = '복사했어요. Walkie에 붙여 넣으세요.'; };
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () { prompt('이 링크를 복사하세요', location.href); });
@@ -105,7 +118,8 @@
     var ua = navigator.userAgent;
     if (/Android/i.test(ua)) { document.getElementById('getWin').classList.add('hidden'); document.getElementById('osHint').textContent = '안드로이드 폰이에요. 이미 설치했다면 2번으로 넘어가세요.'; }
     else if (/Windows/i.test(ua)) { document.getElementById('getApk').classList.add('hidden'); }
-    else if (/iPhone|iPad|Mac/i.test(ua)) { document.getElementById('osHint').textContent = '아직 iPhone·Mac용은 없어요(준비 중). Windows PC나 안드로이드 폰에서 열어 주세요.'; }
+    else if (/iPhone|iPad/i.test(ua)) { document.getElementById('osHint').textContent = '아직 iPhone용은 없어요(준비 중). Windows PC나 안드로이드 폰에서 열어 주세요.'; document.getElementById('webCard').classList.add('hidden'); }
+    else if (/Mac/i.test(ua)) { document.getElementById('osHint').textContent = '아직 Mac용 앱은 없어요 — 아래 "브라우저로 참여"를 Chrome·Edge 에서 써 보세요.'; }
   })();
 </script>
 </body>
